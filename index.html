@@ -3,31 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PETUALANGAN PINTAR - Game Edukasi Anak</title>
+  <meta name="description" content="petualangan pintar - game edukasi anak usia 4 tahun">
+  <meta name="theme-color" content="#7EC8E3">
+  <title>petualangan pintar - game edukasi anak</title>
   <style>
-    /* ========== CSS VARIABLES ========== */
+    /* ============================================================
+       CSS VARIABLES - PALET WARNA ANAK CERIA
+       ============================================================ */
     :root {
       --sky: #7EC8E3;
       --sky-dark: #4BA3C3;
+      --sky-light: #B3E5FC;
       --yellow: #FFE66D;
       --yellow-dark: #F7C948;
+      --yellow-light: #FFF59D;
       --mint: #A8E6CF;
       --mint-dark: #7DCEA0;
+      --mint-light: #C8E6C9;
       --pink: #FFB6C1;
       --pink-dark: #FF8FAB;
+      --pink-light: #F8BBD0;
       --purple: #D4A5FF;
       --purple-dark: #B57BFF;
+      --purple-light: #E1BEE7;
       --orange: #FFB347;
       --orange-dark: #FF9F1C;
+      --orange-light: #FFCC80;
       --white: #FFFFFF;
       --cream: #FFF9F0;
       --text: #2D3436;
-      --shadow: rgba(0,0,0,0.15);
+      --text-soft: #555555;
+      --shadow: rgba(0, 0, 0, 0.15);
+      --shadow-strong: rgba(0, 0, 0, 0.22);
       --radius: 24px;
       --radius-sm: 16px;
+      --radius-xs: 12px;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* ========== GLOBAL STYLES ========== */
+    /* ============================================================
+       GLOBAL STYLES - RESET & BASE
+       Semua font menggunakan --font-main yang sama
+       Semua teks lowercase
+       ============================================================ */
     * {
       margin: 0;
       padding: 0;
@@ -38,10 +56,12 @@
     html, body {
       height: 100%;
       overflow-x: hidden;
-      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
-      background: linear-gradient(160deg, #E0F7FA 0%, #FFF3E0 50%, #F3E5F5 100%);
+      font-family: var(--font-main);
+      background: linear-gradient(160deg, #E0F7FA 0%, #FFF3E0 45%, #F3E5F5 100%);
       color: var(--text);
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     body {
@@ -49,9 +69,13 @@
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 12px;
+      padding: 10px;
+      font-size: 16px;
     }
 
+    /* ============================================================
+       SCREEN MANAGEMENT
+       ============================================================ */
     .screen {
       display: none;
       width: 100%;
@@ -65,8 +89,11 @@
       display: flex;
     }
 
+    /* ============================================================
+       KEYFRAME ANIMATIONS
+       ============================================================ */
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -75,57 +102,110 @@
       50% { transform: translateY(-10px); }
     }
 
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
     @keyframes pop {
-      0% { transform: scale(0.6); opacity: 0; }
+      0% { transform: scale(0.55); opacity: 0; }
       70% { transform: scale(1.12); }
       100% { transform: scale(1); opacity: 1; }
     }
 
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-9px); }
     }
 
     @keyframes sparkle {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(1.2); }
+      50% { opacity: 0.55; transform: scale(1.25); }
     }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
     }
 
     @keyframes starFall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
     }
 
+    @keyframes correctPop {
+      0% { transform: scale(0.88); }
+      45% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-9px); }
+      30% { transform: translateX(9px); }
+      45% { transform: translateX(-7px); }
+      60% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+
+    @keyframes fireworkBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255, 230, 109, 0.4); }
+      50% { box-shadow: 0 0 18px rgba(255, 230, 109, 0.8); }
+    }
+
+    /* ============================================================
+       BUTTON BASE STYLES - FONT SAMA, LOWERCASE
+       ============================================================ */
     .btn {
       border: none;
       border-radius: 50px;
-      font-family: inherit;
+      font-family: var(--font-main);
       font-weight: bold;
-      font-size: 1.15rem;
-      padding: 16px 28px;
+      font-size: 1.05rem;
+      padding: 14px 24px;
       cursor: pointer;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.18), 0 8px 16px var(--shadow);
-      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18), 0 7px 14px var(--shadow);
+      transition: transform 0.14s, box-shadow 0.14s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 56px;
-      min-width: 140px;
+      gap: 6px;
+      min-height: 50px;
       color: var(--text);
       position: relative;
       overflow: hidden;
+      text-transform: lowercase;
+      letter-spacing: 0.3px;
     }
 
     .btn:active {
       transform: translateY(4px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.18), 0 4px 8px var(--shadow);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 3px 6px var(--shadow);
     }
 
     .btn-primary {
@@ -159,78 +239,88 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       pointer-events: none;
     }
 
+    /* ============================================================
+       CARD STYLES
+       ============================================================ */
     .card {
       background: var(--white);
       border-radius: var(--radius);
       box-shadow: 0 8px 24px var(--shadow);
-      padding: 20px;
+      padding: 18px;
       width: 100%;
     }
 
-    /* ========== HOME PAGE ========== */
+    /* ============================================================
+       HOME PAGE STYLES
+       ============================================================ */
     #homeScreen {
       text-align: center;
-      padding-top: 20px;
+      padding-top: 16px;
     }
 
     .logo-title {
-      font-size: clamp(1.8rem, 8vw, 2.6rem);
+      font-family: var(--font-main);
+      font-size: clamp(1.7rem, 7.5vw, 2.4rem);
       font-weight: 900;
       background: linear-gradient(90deg, #FF6B6B, #FF9F1C, #FFE66D, #A8E6CF, #7EC8E3, #D4A5FF);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 6px;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 0 rgba(0,0,0,0.05);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+      text-transform: lowercase;
     }
 
     .logo-sub {
-      font-size: 1.1rem;
-      color: #555;
-      margin-bottom: 18px;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      text-transform: lowercase;
     }
 
     .mascot {
-      font-size: 5.5rem;
+      font-size: 5.2rem;
       animation: float 3s ease-in-out infinite;
-      margin: 10px 0 20px;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+      margin: 8px 0 16px;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
     }
 
     .start-btn {
-      font-size: 1.35rem;
-      padding: 18px 40px;
-      margin-bottom: 28px;
-      animation: bounce 2s ease-in-out infinite;
+      font-size: 1.25rem;
+      padding: 16px 36px;
+      margin-bottom: 22px;
+      animation: bounceSoft 2.2s ease-in-out infinite;
+      text-transform: lowercase;
     }
 
     .category-grid {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
     }
 
     .cat-card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 20px 22px;
+      gap: 14px;
+      padding: 18px 20px;
       border-radius: 22px;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 7px 0 rgba(0,0,0,0.12), 0 12px 24px var(--shadow);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12), 0 10px 20px var(--shadow);
       border: 3px solid transparent;
+      font-family: var(--font-main);
     }
 
     .cat-card:active {
-      transform: scale(0.97) translateY(4px);
-      box-shadow: 0 3px 0 rgba(0,0,0,0.12), 0 6px 12px var(--shadow);
+      transform: scale(0.97) translateY(3px);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12), 0 6px 12px var(--shadow);
     }
 
     .cat-card.reading {
@@ -249,54 +339,142 @@
     }
 
     .cat-icon {
-      font-size: 3.2rem;
+      font-size: 3rem;
       flex-shrink: 0;
-      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12));
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.12));
     }
 
     .cat-info h3 {
-      font-size: 1.3rem;
-      margin-bottom: 4px;
-      letter-spacing: 0.3px;
+      font-family: var(--font-main);
+      font-size: 1.2rem;
+      margin-bottom: 3px;
+      letter-spacing: 0.2px;
+      text-transform: lowercase;
     }
 
     .cat-info p {
-      font-size: 0.95rem;
-      color: #555;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      text-transform: lowercase;
     }
 
-    /* ========== GAME HEADER ========== */
+    /* ============================================================
+       LEVEL SELECT SCREEN
+       ============================================================ */
+    #levelScreen {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .level-title {
+      font-family: var(--font-main);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      text-transform: lowercase;
+      color: #333;
+    }
+
+    .level-sub {
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      text-transform: lowercase;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .level-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 12px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12), 0 8px 18px var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 3px solid transparent;
+      font-family: var(--font-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-card:active {
+      transform: scale(0.96) translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), 0 4px 10px var(--shadow);
+    }
+
+    .level-card.lv1 { border-color: #81C784; background: linear-gradient(180deg, #E8F5E9, #C8E6C9); }
+    .level-card.lv2 { border-color: #64B5F6; background: linear-gradient(180deg, #E3F2FD, #BBDEFB); }
+    .level-card.lv3 { border-color: #FFB74D; background: linear-gradient(180deg, #FFF3E0, #FFE0B2); }
+    .level-card.lv4 { border-color: #BA68C8; background: linear-gradient(180deg, #F3E5F5, #E1BEE7); }
+    .level-card.lv5 { border-color: #E57373; background: linear-gradient(180deg, #FFEBEE, #FFCDD2); }
+
+    .level-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: lowercase;
+      font-family: var(--font-main);
+    }
+
+    .level-label {
+      font-size: 0.85rem;
+      text-transform: lowercase;
+      color: #555;
+      font-family: var(--font-main);
+    }
+
+    .level-emoji {
+      font-size: 2rem;
+    }
+
+    /* ============================================================
+       GAME HEADER
+       ============================================================ */
     .game-header {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding: 0 4px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      gap: 8px;
     }
 
     .back-btn {
       background: var(--white);
       border: none;
       border-radius: 50%;
-      width: 48px;
-      height: 48px;
-      font-size: 1.4rem;
-      box-shadow: 0 4px 12px var(--shadow);
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px var(--shadow);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-main);
     }
 
     .progress-stars {
       display: flex;
-      gap: 6px;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
     }
 
     .star {
-      font-size: 1.5rem;
-      opacity: 0.3;
+      font-size: 1.35rem;
+      opacity: 0.28;
       transition: all 0.3s;
     }
 
@@ -306,46 +484,69 @@
     }
 
     .question-num {
-      font-size: 1rem;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
       font-weight: bold;
       background: var(--white);
-      padding: 6px 14px;
-      border-radius: 20px;
+      padding: 5px 12px;
+      border-radius: 18px;
       box-shadow: 0 3px 8px var(--shadow);
+      text-transform: lowercase;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
-    /* ========== QUESTION AREA ========== */
+    .level-badge {
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      background: linear-gradient(90deg, var(--yellow), var(--orange));
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-weight: bold;
+      text-transform: lowercase;
+      box-shadow: 0 2px 6px var(--shadow);
+      margin-bottom: 8px;
+    }
+
+    /* ============================================================
+       QUESTION AREA - FONT SAMA DENGAN PILIHAN
+       ============================================================ */
     .question-area {
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .question-text {
-      font-size: 1.25rem;
+      font-family: var(--font-main);
+      font-size: 1.15rem;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: bold;
       color: #333;
+      text-transform: lowercase;
+      line-height: 1.35;
     }
 
     .syllable-display {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 16px 0;
+      gap: 8px;
+      margin: 12px 0;
     }
 
     .syllable {
-      font-size: clamp(2rem, 10vw, 2.8rem);
+      font-family: var(--font-main);
+      font-size: clamp(1.7rem, 9vw, 2.5rem);
       font-weight: 900;
-      padding: 12px 18px;
-      border-radius: 18px;
+      padding: 10px 14px;
+      border-radius: 16px;
       color: white;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
-      min-width: 70px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+      min-width: 62px;
       text-align: center;
+      text-transform: lowercase;
     }
 
     .syllable:nth-child(1) { background: linear-gradient(180deg, #FF6B6B, #EE5A5A); }
@@ -353,10 +554,10 @@
     .syllable:nth-child(3) { background: linear-gradient(180deg, #FFE66D, #F7C948); color: #5D4E00; }
 
     .illustration {
-      font-size: 5.5rem;
+      font-size: 5rem;
       text-align: center;
-      margin: 12px 0;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+      margin: 8px 0;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
       animation: float 3s ease-in-out infinite;
     }
 
@@ -364,34 +565,39 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin: 10px auto 16px;
+      gap: 6px;
+      margin: 8px auto 12px;
       background: linear-gradient(180deg, #CE93D8, #AB47BC);
       color: white;
-      font-size: 1.05rem;
-      padding: 12px 24px;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      text-transform: lowercase;
+      font-family: var(--font-main);
     }
 
     .count-items {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin: 16px 0;
+      gap: 8px;
+      margin: 12px 0;
       max-width: 100%;
     }
 
     .count-item {
-      font-size: 2.8rem;
+      font-size: 2.5rem;
       animation: pop 0.4s ease backwards;
     }
 
+    /* ============================================================
+       OPTIONS GRID - 4 PILIHAN - FONT UTAMA
+       ============================================================ */
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .options-grid.four {
@@ -401,21 +607,24 @@
     .option-btn {
       background: var(--white);
       border: 4px solid #E0E0E0;
-      border-radius: 20px;
-      padding: 14px 8px;
-      font-size: 1.25rem;
+      border-radius: 18px;
+      padding: 12px 6px;
+      font-size: 1.15rem;
       font-weight: bold;
       cursor: pointer;
       transition: all 0.2s;
-      min-height: 78px;
+      min-height: 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      box-shadow: 0 5px 0 #BDBDBD, 0 8px 16px rgba(0,0,0,0.08);
+      gap: 3px;
+      box-shadow: 0 5px 0 #BDBDBD, 0 8px 14px rgba(0, 0, 0, 0.08);
       position: relative;
       overflow: hidden;
+      font-family: var(--font-main);
+      text-transform: lowercase;
+      color: var(--text);
     }
 
     .option-btn:active {
@@ -426,13 +635,13 @@
     .option-btn.selected {
       border-color: #42A5F5;
       background: #E3F2FD;
-      box-shadow: 0 5px 0 #1E88E5, 0 8px 16px rgba(0,0,0,0.08);
+      box-shadow: 0 5px 0 #1E88E5, 0 8px 14px rgba(0, 0, 0, 0.08);
     }
 
     .option-btn.correct {
       border-color: #43A047;
       background: linear-gradient(180deg, #E8F5E9, #C8E6C9);
-      box-shadow: 0 5px 0 #2E7D32, 0 8px 20px rgba(67,160,71,0.35);
+      box-shadow: 0 5px 0 #2E7D32, 0 8px 18px rgba(67, 160, 71, 0.35);
       animation: correctPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
       color: #1B5E20;
     }
@@ -440,88 +649,77 @@
     .option-btn.wrong {
       border-color: #E53935;
       background: linear-gradient(180deg, #FFEBEE, #FFCDD2);
-      box-shadow: 0 5px 0 #C62828, 0 8px 20px rgba(229,57,53,0.3);
+      box-shadow: 0 5px 0 #C62828, 0 8px 18px rgba(229, 57, 53, 0.3);
       animation: wrongShake 0.5s ease;
       color: #B71C1C;
     }
 
     .option-btn.disabled {
       pointer-events: none;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .option-btn .check-mark,
     .option-btn .cross-mark {
       position: absolute;
-      top: 6px;
-      right: 8px;
-      font-size: 1.4rem;
+      top: 5px;
+      right: 7px;
+      font-size: 1.25rem;
       animation: pop 0.4s ease;
     }
 
     .option-emoji {
-      font-size: 2rem;
+      font-size: 1.85rem;
     }
 
-    @keyframes correctPop {
-      0% { transform: scale(0.9); }
-      50% { transform: scale(1.08); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes wrongShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
-
-    /* Fireworks particles for correct answer */
-    .firework {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 20;
-      animation: fireworkBurst 0.8s ease-out forwards;
-    }
-
-    @keyframes fireworkBurst {
-      0% { transform: translate(0,0) scale(1); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-    }
-
+    /* ============================================================
+       NAV BUTTONS - COMPACT & SYMMETRICAL
+       ============================================================ */
     .nav-buttons {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
       justify-content: center;
-      margin-top: 8px;
+      align-items: center;
+      margin-top: 4px;
     }
 
     .nav-buttons .btn {
       flex: 1;
-      max-width: 160px;
+      max-width: 150px;
+      min-width: 0;
+      padding: 12px 10px;
+      font-size: 0.95rem;
+      min-height: 48px;
+      text-transform: lowercase;
+      font-family: var(--font-main);
     }
 
+    .nav-buttons .btn-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ============================================================
+       FEEDBACK POPUP
+       ============================================================ */
     .feedback {
       position: fixed;
-      top: 42%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
       background: white;
-      padding: 22px 28px;
-      border-radius: 24px;
-      box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+      padding: 20px 26px;
+      border-radius: 22px;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.28);
       z-index: 100;
       text-align: center;
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: bold;
       pointer-events: none;
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      min-width: 220px;
+      min-width: 200px;
+      font-family: var(--font-main);
+      text-transform: lowercase;
     }
 
     .feedback.show {
@@ -541,60 +739,85 @@
     }
 
     .feedback .fb-icon {
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    /* ========== RESULTS PAGE ========== */
+    /* ============================================================
+       FIREWORKS
+       ============================================================ */
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 20;
+      animation: fireworkBurst 0.8s ease-out forwards;
+    }
+
+    /* ============================================================
+       RESULTS PAGE
+       ============================================================ */
     #resultScreen {
       text-align: center;
-      padding-top: 20px;
+      padding-top: 16px;
     }
 
     .result-trophy {
-      font-size: 6rem;
-      margin: 10px 0;
+      font-size: 5.5rem;
+      margin: 8px 0;
       animation: bounce 1.5s ease-in-out infinite;
     }
 
     .result-title {
-      font-size: 2rem;
+      font-family: var(--font-main);
+      font-size: 1.85rem;
       font-weight: 900;
       color: #FF6B6B;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      text-transform: lowercase;
     }
 
     .result-rank {
-      font-size: 1.8rem;
+      font-family: var(--font-main);
+      font-size: 1.6rem;
       font-weight: bold;
-      margin: 10px 0;
-      padding: 10px 24px;
+      margin: 8px 0;
+      padding: 8px 20px;
       background: linear-gradient(90deg, #FFE66D, #FFB347);
       border-radius: 50px;
       display: inline-block;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      text-transform: lowercase;
     }
 
     .result-score {
-      font-size: 1.2rem;
-      margin: 16px 0;
-      line-height: 1.6;
+      font-family: var(--font-main);
+      font-size: 1.1rem;
+      margin: 14px 0;
+      line-height: 1.55;
+      text-transform: lowercase;
     }
 
     .result-buttons {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .result-buttons .btn {
       width: 100%;
+      text-transform: lowercase;
+      font-family: var(--font-main);
     }
 
-    /* Confetti canvas */
+    /* ============================================================
+       CONFETTI & STARS
+       ============================================================ */
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -605,57 +828,97 @@
       z-index: 50;
     }
 
-    /* Falling stars */
     .falling-star {
       position: fixed;
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       pointer-events: none;
       z-index: 40;
       animation: starFall linear forwards;
     }
 
-    /* Responsive tweaks */
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
     @media (min-width: 480px) {
-      .options-grid {
-        gap: 16px;
-      }
-      .option-btn {
-        min-height: 80px;
-        font-size: 1.4rem;
-      }
+      .options-grid { gap: 14px; }
+      .option-btn { min-height: 80px; font-size: 1.25rem; }
+      .nav-buttons .btn { max-width: 160px; font-size: 1rem; }
+    }
+
+    @media (max-width: 360px) {
+      .option-btn { min-height: 64px; font-size: 1.05rem; padding: 10px 4px; }
+      .syllable { font-size: 1.5rem; padding: 8px 10px; min-width: 52px; }
+      .illustration { font-size: 4.2rem; }
     }
   </style>
 </head>
 <body>
-  <!-- ========== HTML STRUCTURE ========== -->
+  <!-- ============================================================
+       HTML STRUCTURE
+       ============================================================ -->
+
   <!-- HOME PAGE -->
   <div id="homeScreen" class="screen active">
-    <h1 class="logo-title">PETUALANGAN PINTAR</h1>
-    <p class="logo-sub">Yuk, Belajar Sambil Bermain! 🌟</p>
+    <h1 class="logo-title">petualangan pintar</h1>
+    <p class="logo-sub">yuk, belajar sambil bermain! 🌟</p>
     <div class="mascot">🦊</div>
-    <button class="btn btn-primary start-btn" onclick="showCategories()">MULAI BERMAIN</button>
-    
+    <button class="btn btn-primary start-btn" onclick="showCategories()">mulai bermain</button>
+
     <div class="category-grid" id="categoryGrid" style="display:none;">
-      <div class="cat-card reading" onclick="startGame('reading')">
+      <div class="cat-card reading" onclick="selectCategory('reading')">
         <div class="cat-icon">📖</div>
         <div class="cat-info">
-          <h3>BELAJAR MEMBACA</h3>
-          <p>Suku kata seru!</p>
+          <h3>belajar membaca</h3>
+          <p>suku kata seru!</p>
         </div>
       </div>
-      <div class="cat-card counting" onclick="startGame('counting')">
+      <div class="cat-card counting" onclick="selectCategory('counting')">
         <div class="cat-icon">🔢</div>
         <div class="cat-info">
-          <h3>BELAJAR BERHITUNG</h3>
-          <p>Hitung benda lucu!</p>
+          <h3>belajar berhitung</h3>
+          <p>hitung benda lucu!</p>
         </div>
       </div>
-      <div class="cat-card picture" onclick="startGame('picture')">
+      <div class="cat-card picture" onclick="selectCategory('picture')">
         <div class="cat-icon">🖼️</div>
         <div class="cat-info">
-          <h3>TEBAK GAMBAR</h3>
-          <p>Apa ini ya?</p>
+          <h3>tebak gambar</h3>
+          <p>apa ini ya?</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT SCREEN -->
+  <div id="levelScreen" class="screen">
+    <button class="back-btn" style="align-self:flex-start;margin-bottom:10px;" onclick="goHome()">🏠</button>
+    <h2 class="level-title" id="levelTitle">pilih level</h2>
+    <p class="level-sub">ada 5 level seru untukmu!</p>
+    <div class="level-grid" id="levelGrid">
+      <div class="level-card lv1" onclick="startLevel(1)">
+        <div class="level-emoji">🌱</div>
+        <div class="level-num">level 1</div>
+        <div class="level-label">sangat mudah</div>
+      </div>
+      <div class="level-card lv2" onclick="startLevel(2)">
+        <div class="level-emoji">🌿</div>
+        <div class="level-num">level 2</div>
+        <div class="level-label">mudah</div>
+      </div>
+      <div class="level-card lv3" onclick="startLevel(3)">
+        <div class="level-emoji">🌳</div>
+        <div class="level-num">level 3</div>
+        <div class="level-label">sedang</div>
+      </div>
+      <div class="level-card lv4" onclick="startLevel(4)">
+        <div class="level-emoji">⭐</div>
+        <div class="level-num">level 4</div>
+        <div class="level-label">agak sulit</div>
+      </div>
+      <div class="level-card lv5" onclick="startLevel(5)">
+        <div class="level-emoji">🏆</div>
+        <div class="level-num">level 5</div>
+        <div class="level-label">juara</div>
       </div>
     </div>
   </div>
@@ -663,7 +926,7 @@
   <!-- GAME SCREEN -->
   <div id="gameScreen" class="screen">
     <div class="game-header">
-      <button class="back-btn" onclick="goHome()">🏠</button>
+      <button class="back-btn" onclick="goToLevels()">🏠</button>
       <div class="progress-stars" id="progressStars">
         <span class="star">⭐</span>
         <span class="star">⭐</span>
@@ -674,34 +937,42 @@
       <div class="question-num" id="questionNum">1 / 5</div>
     </div>
 
+    <div class="level-badge" id="levelBadge">level 1</div>
+
     <div class="question-area card" id="questionArea">
       <!-- dynamic content -->
     </div>
 
-    <div class="options-grid" id="optionsGrid">
+    <div class="options-grid four" id="optionsGrid">
       <!-- dynamic options -->
     </div>
 
     <div class="nav-buttons">
-      <button class="btn btn-sky" id="prevBtn" onclick="prevQuestion()">⬅ SEBELUMNYA</button>
-      <button class="btn btn-success" id="nextBtn" onclick="nextQuestion()">SELANJUTNYA ➡</button>
-      <button class="btn btn-orange" id="finishBtn" style="display:none;" onclick="finishGame()">SELESAI 🎉</button>
+      <button class="btn btn-sky" id="prevBtn" onclick="prevQuestion()">
+        <span class="btn-icon">⬅</span> sebelumnya
+      </button>
+      <button class="btn btn-success" id="nextBtn" onclick="nextQuestion()">
+        selanjutnya <span class="btn-icon">➡</span>
+      </button>
+      <button class="btn btn-orange" id="finishBtn" style="display:none;" onclick="finishGame()">
+        selesai 🎉
+      </button>
     </div>
   </div>
 
   <!-- RESULT SCREEN -->
   <div id="resultScreen" class="screen">
     <div class="result-trophy" id="resultTrophy">🏆</div>
-    <h2 class="result-title">SELAMAT!</h2>
-    <div class="result-rank" id="resultRank">JUARA 1</div>
+    <h2 class="result-title">selamat!</h2>
+    <div class="result-rank" id="resultRank">juara 1</div>
     <p class="result-score" id="resultScore">
-      Hebat sekali!<br>
-      Kamu berhasil menjawab <strong>5</strong> dari 5 soal dengan benar.
+      hebat sekali!<br>
+      kamu berhasil menjawab <strong>5</strong> dari 5 soal dengan benar.
     </p>
     <div class="result-buttons">
-      <button class="btn btn-primary" onclick="playAgain()">MAIN LAGI 🔄</button>
-      <button class="btn btn-purple" onclick="showCategoriesFromResult()">PILIH PERMAINAN</button>
-      <button class="btn btn-sky" onclick="goHome()">KEMBALI KE BERANDA</button>
+      <button class="btn btn-primary" onclick="playAgain()">main lagi 🔄</button>
+      <button class="btn btn-purple" onclick="goToLevels()">pilih level</button>
+      <button class="btn btn-sky" onclick="goHome()">kembali ke beranda</button>
     </div>
   </div>
 
@@ -709,18 +980,29 @@
   <canvas id="confettiCanvas"></canvas>
 
   <script>
-    /* ========== JAVASCRIPT LOGIC ========== */
-    /* ========== AUDIO SYSTEM ========== */
+    /* ============================================================
+       JAVASCRIPT LOGIC - PETUALANGAN PINTAR
+       Game edukasi anak usia 4 tahun
+       Single file, vanilla JS, mobile-first
+       Font seragam, semua lowercase, 5 level per kategori
+       ============================================================ */
+
+    /* ============================================================
+       AUDIO SYSTEM
+       ============================================================ */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
 
     function initAudio() {
-      if (!audioCtx) audioCtx = new AudioCtx();
+      if (!audioCtx) {
+        try { audioCtx = new AudioCtx(); } catch (e) {}
+      }
     }
 
     function playTone(freq, duration, type = 'sine', volume = 0.3) {
       try {
         initAudio();
+        if (!audioCtx) return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
@@ -735,106 +1017,250 @@
     }
 
     function playSuccess() {
-      playTone(523, 0.12, 'sine', 0.25);
-      setTimeout(() => playTone(659, 0.12, 'sine', 0.25), 100);
-      setTimeout(() => playTone(784, 0.2, 'sine', 0.3), 200);
+      playTone(523.25, 0.11, 'sine', 0.24);
+      setTimeout(() => playTone(659.25, 0.11, 'sine', 0.24), 95);
+      setTimeout(() => playTone(783.99, 0.18, 'sine', 0.28), 190);
     }
 
     function playError() {
-      // suara "tetot" khas
-      playTone(220, 0.12, 'square', 0.22);
-      setTimeout(() => playTone(180, 0.18, 'square', 0.2), 100);
-      setTimeout(() => playTone(150, 0.25, 'triangle', 0.18), 220);
+      playTone(220, 0.11, 'square', 0.2);
+      setTimeout(() => playTone(180, 0.16, 'square', 0.18), 95);
+      setTimeout(() => playTone(150, 0.22, 'triangle', 0.16), 200);
     }
 
     function playClick() {
-      playTone(600, 0.05, 'square', 0.1);
+      playTone(620, 0.045, 'square', 0.09);
     }
 
     function playCelebrate() {
-      [523, 659, 784, 1046].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.18, 'sine', 0.25), i * 120);
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.16, 'sine', 0.24), i * 110);
       });
     }
 
     function speak(text) {
       if (!window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'id-ID';
-      u.rate = 0.9;
-      u.pitch = 1.1;
-      window.speechSynthesis.speak(u);
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).toLowerCase());
+        u.lang = 'id-ID';
+        u.rate = 0.88;
+        u.pitch = 1.12;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
 
-    /* ========== QUESTION BANKS ========== */
-    const readingBank = [
-      { syllables: ['KU', 'DA'], word: 'kuda', emoji: '🐴', options: ['kuda', 'sapi', 'kucing', 'anjing'] },
-      { syllables: ['BU', 'KU'], word: 'buku', emoji: '📚', options: ['buku', 'bola', 'meja', 'topi'] },
-      { syllables: ['BO', 'LA'], word: 'bola', emoji: '⚽', options: ['bola', 'buku', 'topi', 'kaki'] },
-      { syllables: ['SA', 'PI'], word: 'sapi', emoji: '🐄', options: ['sapi', 'kuda', 'kucing', 'ayam'] },
-      { syllables: ['KA', 'KI'], word: 'kaki', emoji: '🦶', options: ['kaki', 'tangan', 'mata', 'gigi'] },
-      { syllables: ['ME', 'JA'], word: 'meja', emoji: '🪑', options: ['meja', 'kursi', 'buku', 'pintu'] },
-      { syllables: ['TO', 'PI'], word: 'topi', emoji: '🎩', options: ['topi', 'baju', 'sepatu', 'celana'] },
-      { syllables: ['SE', 'PE', 'DA'], word: 'sepeda', emoji: '🚲', options: ['sepeda', 'mobil', 'pesawat', 'kereta'] },
-      { syllables: ['KE', 'LA', 'PA'], word: 'kelapa', emoji: '🥥', options: ['kelapa', 'apel', 'pisang', 'jeruk'] },
-      { syllables: ['PE', 'SA', 'WAT'], word: 'pesawat', emoji: '✈️', options: ['pesawat', 'mobil', 'sepeda', 'kapal'] },
-      { syllables: ['KU', 'PU', 'KU'], word: 'kupu-kupu', emoji: '🦋', options: ['kupu-kupu', 'lebah', 'burung', 'ikan'] },
-      { syllables: ['MA', 'TA'], word: 'mata', emoji: '👁️', options: ['mata', 'telinga', 'hidung', 'mulut'] },
-      { syllables: ['GI', 'GI'], word: 'gigi', emoji: '🦷', options: ['gigi', 'lidah', 'bibir', 'mata'] },
-      { syllables: ['I', 'KAN'], word: 'ikan', emoji: '🐟', options: ['ikan', 'burung', 'kucing', 'sapi'] },
-      { syllables: ['BU', 'RUNG'], word: 'burung', emoji: '🐦', options: ['burung', 'ikan', 'kucing', 'ayam'] }
-    ];
+    /* ============================================================
+       QUESTION BANKS - MEMBACA (LEVEL 1-5)
+       ============================================================ */
+    const readingLevels = {
+      1: [
+        { syllables: ['ku', 'da'], word: 'kuda', emoji: '🐴', options: ['kuda', 'sapi', 'kucing', 'anjing'] },
+        { syllables: ['bu', 'ku'], word: 'buku', emoji: '📚', options: ['buku', 'bola', 'meja', 'topi'] },
+        { syllables: ['bo', 'la'], word: 'bola', emoji: '⚽', options: ['bola', 'buku', 'topi', 'kaki'] },
+        { syllables: ['sa', 'pi'], word: 'sapi', emoji: '🐄', options: ['sapi', 'kuda', 'kucing', 'ayam'] },
+        { syllables: ['ka', 'ki'], word: 'kaki', emoji: '🦶', options: ['kaki', 'tangan', 'mata', 'gigi'] },
+        { syllables: ['me', 'ja'], word: 'meja', emoji: '🪑', options: ['meja', 'kursi', 'buku', 'pintu'] },
+        { syllables: ['to', 'pi'], word: 'topi', emoji: '🎩', options: ['topi', 'baju', 'sepatu', 'celana'] },
+        { syllables: ['ma', 'ta'], word: 'mata', emoji: '👁️', options: ['mata', 'telinga', 'hidung', 'mulut'] },
+        { syllables: ['gi', 'gi'], word: 'gigi', emoji: '🦷', options: ['gigi', 'lidah', 'bibir', 'mata'] },
+        { syllables: ['i', 'kan'], word: 'ikan', emoji: '🐟', options: ['ikan', 'burung', 'kucing', 'sapi'] }
+      ],
+      2: [
+        { syllables: ['bu', 'rung'], word: 'burung', emoji: '🐦', options: ['burung', 'ikan', 'kucing', 'ayam'] },
+        { syllables: ['ku', 'cing'], word: 'kucing', emoji: '🐱', options: ['kucing', 'anjing', 'sapi', 'kuda'] },
+        { syllables: ['an', 'jing'], word: 'anjing', emoji: '🐶', options: ['anjing', 'kucing', 'kelinci', 'ayam'] },
+        { syllables: ['a', 'yam'], word: 'ayam', emoji: '🐔', options: ['ayam', 'bebek', 'burung', 'sapi'] },
+        { syllables: ['be', 'bek'], word: 'bebek', emoji: '🦆', options: ['bebek', 'ayam', 'ikan', 'kucing'] },
+        { syllables: ['mo', 'bil'], word: 'mobil', emoji: '🚗', options: ['mobil', 'sepeda', 'pesawat', 'kereta'] },
+        { syllables: ['ru', 'mah'], word: 'rumah', emoji: '🏠', options: ['rumah', 'sekolah', 'toko', 'kantor'] },
+        { syllables: ['pi', 'sang'], word: 'pisang', emoji: '🍌', options: ['pisang', 'apel', 'jeruk', 'anggur'] },
+        { syllables: ['a', 'pel'], word: 'apel', emoji: '🍎', options: ['apel', 'pisang', 'jeruk', 'mangga'] },
+        { syllables: ['je', 'ruk'], word: 'jeruk', emoji: '🍊', options: ['jeruk', 'apel', 'mangga', 'pisang'] }
+      ],
+      3: [
+        { syllables: ['se', 'pe', 'da'], word: 'sepeda', emoji: '🚲', options: ['sepeda', 'mobil', 'pesawat', 'kereta'] },
+        { syllables: ['ke', 'la', 'pa'], word: 'kelapa', emoji: '🥥', options: ['kelapa', 'apel', 'pisang', 'jeruk'] },
+        { syllables: ['pe', 'sa', 'wat'], word: 'pesawat', emoji: '✈️', options: ['pesawat', 'mobil', 'sepeda', 'kapal'] },
+        { syllables: ['ku', 'pu', 'ku'], word: 'kupu-kupu', emoji: '🦋', options: ['kupu-kupu', 'lebah', 'burung', 'ikan'] },
+        { syllables: ['ke', 'lin', 'ci'], word: 'kelinci', emoji: '🐰', options: ['kelinci', 'kucing', 'anjing', 'sapi'] },
+        { syllables: ['ma', 'ta', 'ha'], word: 'matahari', emoji: '☀️', options: ['matahari', 'bulan', 'bintang', 'awan'] },
+        { syllables: ['bin', 'tang'], word: 'bintang', emoji: '⭐', options: ['bintang', 'bulan', 'matahari', 'awan'] },
+        { syllables: ['bu', 'lan'], word: 'bulan', emoji: '🌙', options: ['bulan', 'matahari', 'bintang', 'awan'] },
+        { syllables: ['se', 'ko', 'lah'], word: 'sekolah', emoji: '🏫', options: ['sekolah', 'rumah', 'toko', 'kantor'] },
+        { syllables: ['ke', 're', 'ta'], word: 'kereta', emoji: '🚂', options: ['kereta', 'mobil', 'pesawat', 'sepeda'] }
+      ],
+      4: [
+        { syllables: ['ga', 'jah'], word: 'gajah', emoji: '🐘', options: ['gajah', 'kuda', 'sapi', 'kucing'] },
+        { syllables: ['ha', 'ri', 'mau'], word: 'harimau', emoji: '🐯', options: ['harimau', 'kucing', 'anjing', 'singa'] },
+        { syllables: ['sin', 'ga'], word: 'singa', emoji: '🦁', options: ['singa', 'harimau', 'kucing', 'anjing'] },
+        { syllables: ['mon', 'yet'], word: 'monyet', emoji: '🐵', options: ['monyet', 'gajah', 'singa', 'kuda'] },
+        { syllables: ['ke', 'ra'], word: 'kera', emoji: '🦧', options: ['kera', 'monyet', 'gajah', 'singa'] },
+        { syllables: ['sa', 'wa', 'h'], word: 'sawah', emoji: '🌾', options: ['sawah', 'hutan', 'laut', 'gunung'] },
+        { syllables: ['hu', 'tan'], word: 'hutan', emoji: '🌲', options: ['hutan', 'sawah', 'laut', 'gunung'] },
+        { syllables: ['la', 'ut'], word: 'laut', emoji: '🌊', options: ['laut', 'sungai', 'danau', 'hutan'] },
+        { syllables: ['gu', 'nung'], word: 'gunung', emoji: '⛰️', options: ['gunung', 'laut', 'hutan', 'sawah'] },
+        { syllables: ['ba', 'ju'], word: 'baju', emoji: '👕', options: ['baju', 'celana', 'topi', 'sepatu'] }
+      ],
+      5: [
+        { syllables: ['pe', 'la', 'ngi'], word: 'pelangi', emoji: '🌈', options: ['pelangi', 'awan', 'hujan', 'bintang'] },
+        { syllables: ['hu', 'jan'], word: 'hujan', emoji: '🌧️', options: ['hujan', 'awan', 'pelangi', 'angin'] },
+        { syllables: ['a', 'wan'], word: 'awan', emoji: '☁️', options: ['awan', 'hujan', 'pelangi', 'bintang'] },
+        { syllables: ['an', 'gin'], word: 'angin', emoji: '💨', options: ['angin', 'hujan', 'awan', 'petir'] },
+        { syllables: ['pe', 'tir'], word: 'petir', emoji: '⚡', options: ['petir', 'hujan', 'awan', 'angin'] },
+        { syllables: ['bu', 'nga'], word: 'bunga', emoji: '🌸', options: ['bunga', 'pohon', 'daun', 'rumput'] },
+        { syllables: ['po', 'hon'], word: 'pohon', emoji: '🌳', options: ['pohon', 'bunga', 'daun', 'rumput'] },
+        { syllables: ['da', 'un'], word: 'daun', emoji: '🍃', options: ['daun', 'bunga', 'pohon', 'rumput'] },
+        { syllables: ['ru', 'mput'], word: 'rumput', emoji: '🌿', options: ['rumput', 'daun', 'bunga', 'pohon'] },
+        { syllables: ['ke', 'pang'], word: 'kepang', emoji: '🎀', options: ['kepang', 'rambut', 'pita', 'topi'] }
+      ]
+    };
 
-    const countingBank = [
-      { type: 'count', question: 'Ada berapa buah apel?', count: 3, emoji: '🍎', options: [1, 2, 3, 4] },
-      { type: 'count', question: 'Ada berapa jumlah bola?', count: 5, emoji: '⚽', options: [3, 4, 5, 6] },
-      { type: 'count', question: 'Ada berapa bintang?', count: 4, emoji: '⭐', options: [2, 3, 4, 5] },
-      { type: 'count', question: 'Ada berapa bunga?', count: 2, emoji: '🌸', options: [1, 2, 3, 4] },
-      { type: 'count', question: 'Ada berapa ikan?', count: 6, emoji: '🐟', options: [4, 5, 6, 7] },
-      { type: 'count', question: 'Ada berapa hati?', count: 1, emoji: '❤️', options: [1, 2, 3, 4] },
-      { type: 'count', question: 'Ada berapa es krim?', count: 7, emoji: '🍦', options: [5, 6, 7, 8] },
-      { type: 'count', question: 'Ada berapa mobil?', count: 8, emoji: '🚗', options: [6, 7, 8, 9] },
-      { type: 'count', question: 'Ada berapa burung?', count: 9, emoji: '🐦', options: [7, 8, 9, 10] },
-      { type: 'count', question: 'Ada berapa kue?', count: 10, emoji: '🧁', options: [7, 8, 9, 10] },
-      { type: 'add', question: '1 + 2 = ?', a: 1, b: 2, answer: 3, options: [1, 2, 3, 4] },
-      { type: 'add', question: '2 + 3 = ?', a: 2, b: 3, answer: 5, options: [3, 4, 5, 6] },
-      { type: 'add', question: '4 + 1 = ?', a: 4, b: 1, answer: 5, options: [3, 4, 5, 6] },
-      { type: 'add', question: '3 + 3 = ?', a: 3, b: 3, answer: 6, options: [4, 5, 6, 7] },
-      { type: 'add', question: '5 + 2 = ?', a: 5, b: 2, answer: 7, options: [5, 6, 7, 8] },
-      { type: 'add', question: '1 + 4 = ?', a: 1, b: 4, answer: 5, options: [3, 4, 5, 6] },
-      { type: 'add', question: '2 + 2 = ?', a: 2, b: 2, answer: 4, options: [2, 3, 4, 5] },
-      { type: 'add', question: '4 + 3 = ?', a: 4, b: 3, answer: 7, options: [5, 6, 7, 8] },
-      { type: 'add', question: '6 + 2 = ?', a: 6, b: 2, answer: 8, options: [6, 7, 8, 9] },
-      { type: 'add', question: '5 + 4 = ?', a: 5, b: 4, answer: 9, options: [7, 8, 9, 10] }
-    ];
+    /* ============================================================
+       QUESTION BANKS - BERHITUNG (LEVEL 1-5) - max 10
+       ============================================================ */
+    const countingLevels = {
+      1: [
+        { type: 'count', question: 'ada berapa buah apel?', count: 1, emoji: '🍎', options: [1, 2, 3, 4] },
+        { type: 'count', question: 'ada berapa bintang?', count: 2, emoji: '⭐', options: [1, 2, 3, 4] },
+        { type: 'count', question: 'ada berapa hati?', count: 3, emoji: '❤️', options: [1, 2, 3, 4] },
+        { type: 'count', question: 'ada berapa bunga?', count: 4, emoji: '🌸', options: [2, 3, 4, 5] },
+        { type: 'add', question: '1 + 1 = ?', a: 1, b: 1, answer: 2, options: [1, 2, 3, 4] },
+        { type: 'add', question: '1 + 2 = ?', a: 1, b: 2, answer: 3, options: [1, 2, 3, 4] },
+        { type: 'add', question: '2 + 1 = ?', a: 2, b: 1, answer: 3, options: [2, 3, 4, 5] },
+        { type: 'count', question: 'ada berapa bola?', count: 2, emoji: '⚽', options: [1, 2, 3, 4] },
+        { type: 'count', question: 'ada berapa ikan?', count: 3, emoji: '🐟', options: [2, 3, 4, 5] },
+        { type: 'add', question: '2 + 2 = ?', a: 2, b: 2, answer: 4, options: [2, 3, 4, 5] }
+      ],
+      2: [
+        { type: 'count', question: 'ada berapa apel?', count: 4, emoji: '🍎', options: [2, 3, 4, 5] },
+        { type: 'count', question: 'ada berapa bola?', count: 5, emoji: '⚽', options: [3, 4, 5, 6] },
+        { type: 'count', question: 'ada berapa bintang?', count: 3, emoji: '⭐', options: [2, 3, 4, 5] },
+        { type: 'count', question: 'ada berapa es krim?', count: 6, emoji: '🍦', options: [4, 5, 6, 7] },
+        { type: 'add', question: '2 + 3 = ?', a: 2, b: 3, answer: 5, options: [3, 4, 5, 6] },
+        { type: 'add', question: '3 + 2 = ?', a: 3, b: 2, answer: 5, options: [3, 4, 5, 6] },
+        { type: 'add', question: '1 + 4 = ?', a: 1, b: 4, answer: 5, options: [3, 4, 5, 6] },
+        { type: 'add', question: '4 + 1 = ?', a: 4, b: 1, answer: 5, options: [3, 4, 5, 6] },
+        { type: 'count', question: 'ada berapa kue?', count: 5, emoji: '🧁', options: [3, 4, 5, 6] },
+        { type: 'add', question: '3 + 3 = ?', a: 3, b: 3, answer: 6, options: [4, 5, 6, 7] }
+      ],
+      3: [
+        { type: 'count', question: 'ada berapa mobil?', count: 6, emoji: '🚗', options: [4, 5, 6, 7] },
+        { type: 'count', question: 'ada berapa burung?', count: 7, emoji: '🐦', options: [5, 6, 7, 8] },
+        { type: 'count', question: 'ada berapa ikan?', count: 5, emoji: '🐟', options: [3, 4, 5, 6] },
+        { type: 'count', question: 'ada berapa bintang?', count: 8, emoji: '⭐', options: [6, 7, 8, 9] },
+        { type: 'add', question: '3 + 4 = ?', a: 3, b: 4, answer: 7, options: [5, 6, 7, 8] },
+        { type: 'add', question: '4 + 3 = ?', a: 4, b: 3, answer: 7, options: [5, 6, 7, 8] },
+        { type: 'add', question: '5 + 2 = ?', a: 5, b: 2, answer: 7, options: [5, 6, 7, 8] },
+        { type: 'add', question: '2 + 5 = ?', a: 2, b: 5, answer: 7, options: [5, 6, 7, 8] },
+        { type: 'count', question: 'ada berapa hati?', count: 4, emoji: '❤️', options: [2, 3, 4, 5] },
+        { type: 'add', question: '4 + 4 = ?', a: 4, b: 4, answer: 8, options: [6, 7, 8, 9] }
+      ],
+      4: [
+        { type: 'count', question: 'ada berapa apel?', count: 7, emoji: '🍎', options: [5, 6, 7, 8] },
+        { type: 'count', question: 'ada berapa bola?', count: 8, emoji: '⚽', options: [6, 7, 8, 9] },
+        { type: 'count', question: 'ada berapa kue?', count: 9, emoji: '🧁', options: [7, 8, 9, 10] },
+        { type: 'count', question: 'ada berapa mobil?', count: 6, emoji: '🚗', options: [4, 5, 6, 7] },
+        { type: 'add', question: '5 + 3 = ?', a: 5, b: 3, answer: 8, options: [6, 7, 8, 9] },
+        { type: 'add', question: '4 + 5 = ?', a: 4, b: 5, answer: 9, options: [7, 8, 9, 10] },
+        { type: 'add', question: '6 + 2 = ?', a: 6, b: 2, answer: 8, options: [6, 7, 8, 9] },
+        { type: 'add', question: '3 + 5 = ?', a: 3, b: 5, answer: 8, options: [6, 7, 8, 9] },
+        { type: 'count', question: 'ada berapa bintang?', count: 5, emoji: '⭐', options: [3, 4, 5, 6] },
+        { type: 'add', question: '5 + 4 = ?', a: 5, b: 4, answer: 9, options: [7, 8, 9, 10] }
+      ],
+      5: [
+        { type: 'count', question: 'ada berapa es krim?', count: 8, emoji: '🍦', options: [6, 7, 8, 9] },
+        { type: 'count', question: 'ada berapa burung?', count: 9, emoji: '🐦', options: [7, 8, 9, 10] },
+        { type: 'count', question: 'ada berapa kue?', count: 10, emoji: '🧁', options: [7, 8, 9, 10] },
+        { type: 'count', question: 'ada berapa mobil?', count: 7, emoji: '🚗', options: [5, 6, 7, 8] },
+        { type: 'add', question: '6 + 3 = ?', a: 6, b: 3, answer: 9, options: [7, 8, 9, 10] },
+        { type: 'add', question: '5 + 5 = ?', a: 5, b: 5, answer: 10, options: [7, 8, 9, 10] },
+        { type: 'add', question: '7 + 2 = ?', a: 7, b: 2, answer: 9, options: [7, 8, 9, 10] },
+        { type: 'add', question: '4 + 6 = ?', a: 4, b: 6, answer: 10, options: [7, 8, 9, 10] },
+        { type: 'count', question: 'ada berapa hati?', count: 6, emoji: '❤️', options: [4, 5, 6, 7] },
+        { type: 'add', question: '8 + 1 = ?', a: 8, b: 1, answer: 9, options: [7, 8, 9, 10] }
+      ]
+    };
 
-    const pictureBank = [
-      { emoji: '🐱', question: 'Ini gambar apa?', answer: 'KUCING', options: ['KUCING', 'KELINCI', 'AYAM', 'ANJING'] },
-      { emoji: '🐶', question: 'Ini gambar apa?', answer: 'ANJING', options: ['ANJING', 'KUCING', 'SAPI', 'KELINCI'] },
-      { emoji: '🐰', question: 'Ini gambar apa?', answer: 'KELINCI', options: ['KELINCI', 'KUCING', 'AYAM', 'ANJING'] },
-      { emoji: '🐔', question: 'Ini gambar apa?', answer: 'AYAM', options: ['AYAM', 'BEBEK', 'BURUNG', 'SAPI'] },
-      { emoji: '🍎', question: 'Ini buah apa?', answer: 'APEL', options: ['APEL', 'PISANG', 'JERUK', 'ANGGUR'] },
-      { emoji: '🍌', question: 'Ini buah apa?', answer: 'PISANG', options: ['PISANG', 'APEL', 'ANGGUR', 'MANGGA'] },
-      { emoji: '🍊', question: 'Ini buah apa?', answer: 'JERUK', options: ['JERUK', 'APEL', 'MANGGA', 'PISANG'] },
-      { emoji: '🚗', question: 'Ini kendaraan apa?', answer: 'MOBIL', options: ['MOBIL', 'SEPEDA', 'PESAWAT', 'KERETA'] },
-      { emoji: '✈️', question: 'Ini kendaraan apa?', answer: 'PESAWAT', options: ['PESAWAT', 'MOBIL', 'KERETA', 'SEPEDA'] },
-      { emoji: '🚲', question: 'Ini kendaraan apa?', answer: 'SEPEDA', options: ['SEPEDA', 'MOTOR', 'MOBIL', 'PESAWAT'] },
-      { emoji: '🏠', question: 'Ini benda apa?', answer: 'RUMAH', options: ['RUMAH', 'SEKOLAH', 'TOKO', 'KANTOR'] },
-      { emoji: '⭐', question: 'Ini gambar apa?', answer: 'BINTANG', options: ['BINTANG', 'BULAN', 'MATAHARI', 'AWAN'] },
-      { emoji: '☀️', question: 'Ini gambar apa?', answer: 'MATAHARI', options: ['MATAHARI', 'BULAN', 'BINTANG', 'AWAN'] },
-      { emoji: '🌙', question: 'Ini gambar apa?', answer: 'BULAN', options: ['BULAN', 'MATAHARI', 'BINTANG', 'AWAN'] },
-      { emoji: '🌸', question: 'Ini gambar apa?', answer: 'BUNGA', options: ['BUNGA', 'POHON', 'DAUN', 'RUMPUT'] }
-    ];
+    /* ============================================================
+       QUESTION BANKS - TEBAK GAMBAR (LEVEL 1-5)
+       ============================================================ */
+    const pictureLevels = {
+      1: [
+        { emoji: '🐱', question: 'ini gambar apa?', answer: 'kucing', options: ['kucing', 'kelinci', 'ayam', 'anjing'] },
+        { emoji: '🐶', question: 'ini gambar apa?', answer: 'anjing', options: ['anjing', 'kucing', 'sapi', 'kelinci'] },
+        { emoji: '🐰', question: 'ini gambar apa?', answer: 'kelinci', options: ['kelinci', 'kucing', 'ayam', 'anjing'] },
+        { emoji: '🐔', question: 'ini gambar apa?', answer: 'ayam', options: ['ayam', 'bebek', 'burung', 'sapi'] },
+        { emoji: '🍎', question: 'ini buah apa?', answer: 'apel', options: ['apel', 'pisang', 'jeruk', 'anggur'] },
+        { emoji: '🍌', question: 'ini buah apa?', answer: 'pisang', options: ['pisang', 'apel', 'anggur', 'mangga'] },
+        { emoji: '🍊', question: 'ini buah apa?', answer: 'jeruk', options: ['jeruk', 'apel', 'mangga', 'pisang'] },
+        { emoji: '🏠', question: 'ini benda apa?', answer: 'rumah', options: ['rumah', 'sekolah', 'toko', 'kantor'] },
+        { emoji: '⭐', question: 'ini gambar apa?', answer: 'bintang', options: ['bintang', 'bulan', 'matahari', 'awan'] },
+        { emoji: '☀️', question: 'ini gambar apa?', answer: 'matahari', options: ['matahari', 'bulan', 'bintang', 'awan'] }
+      ],
+      2: [
+        { emoji: '🐄', question: 'ini hewan apa?', answer: 'sapi', options: ['sapi', 'kuda', 'kambing', 'kerbau'] },
+        { emoji: '🐴', question: 'ini hewan apa?', answer: 'kuda', options: ['kuda', 'sapi', 'keledai', 'zebra'] },
+        { emoji: '🦆', question: 'ini hewan apa?', answer: 'bebek', options: ['bebek', 'ayam', 'angsa', 'burung'] },
+        { emoji: '🐦', question: 'ini hewan apa?', answer: 'burung', options: ['burung', 'ikan', 'kucing', 'ayam'] },
+        { emoji: '🐟', question: 'ini hewan apa?', answer: 'ikan', options: ['ikan', 'udang', 'kepiting', 'hiu'] },
+        { emoji: '🚗', question: 'ini kendaraan apa?', answer: 'mobil', options: ['mobil', 'sepeda', 'pesawat', 'kereta'] },
+        { emoji: '🚲', question: 'ini kendaraan apa?', answer: 'sepeda', options: ['sepeda', 'motor', 'mobil', 'pesawat'] },
+        { emoji: '✈️', question: 'ini kendaraan apa?', answer: 'pesawat', options: ['pesawat', 'mobil', 'kereta', 'kapal'] },
+        { emoji: '🌙', question: 'ini gambar apa?', answer: 'bulan', options: ['bulan', 'matahari', 'bintang', 'awan'] },
+        { emoji: '🌸', question: 'ini gambar apa?', answer: 'bunga', options: ['bunga', 'pohon', 'daun', 'rumput'] }
+      ],
+      3: [
+        { emoji: '🐘', question: 'ini hewan apa?', answer: 'gajah', options: ['gajah', 'kuda', 'sapi', 'badak'] },
+        { emoji: '🐯', question: 'ini hewan apa?', answer: 'harimau', options: ['harimau', 'singa', 'kucing', 'macan'] },
+        { emoji: '🦁', question: 'ini hewan apa?', answer: 'singa', options: ['singa', 'harimau', 'kucing', 'serigala'] },
+        { emoji: '🐵', question: 'ini hewan apa?', answer: 'monyet', options: ['monyet', 'kera', 'gajah', 'singa'] },
+        { emoji: '🚂', question: 'ini kendaraan apa?', answer: 'kereta', options: ['kereta', 'mobil', 'pesawat', 'bus'] },
+        { emoji: '🏫', question: 'ini tempat apa?', answer: 'sekolah', options: ['sekolah', 'rumah', 'toko', 'kantor'] },
+        { emoji: '🌈', question: 'ini gambar apa?', answer: 'pelangi', options: ['pelangi', 'awan', 'hujan', 'bintang'] },
+        { emoji: '🌧️', question: 'ini gambar apa?', answer: 'hujan', options: ['hujan', 'awan', 'pelangi', 'angin'] },
+        { emoji: '☁️', question: 'ini gambar apa?', answer: 'awan', options: ['awan', 'hujan', 'pelangi', 'bintang'] },
+        { emoji: '🌳', question: 'ini gambar apa?', answer: 'pohon', options: ['pohon', 'bunga', 'daun', 'rumput'] }
+      ],
+      4: [
+        { emoji: '🦒', question: 'ini hewan apa?', answer: 'jerapah', options: ['jerapah', 'gajah', 'kuda', 'zebra'] },
+        { emoji: '🦓', question: 'ini hewan apa?', answer: 'zebra', options: ['zebra', 'kuda', 'keledai', 'sapi'] },
+        { emoji: '🐧', question: 'ini hewan apa?', answer: 'penguin', options: ['penguin', 'bebek', 'angsa', 'burung'] },
+        { emoji: '🐬', question: 'ini hewan apa?', answer: 'lumba-lumba', options: ['lumba-lumba', 'ikan', 'hiu', 'paus'] },
+        { emoji: '🚢', question: 'ini kendaraan apa?', answer: 'kapal', options: ['kapal', 'perahu', 'pesawat', 'mobil'] },
+        { emoji: '🚑', question: 'ini kendaraan apa?', answer: 'ambulans', options: ['ambulans', 'polisi', 'pemadam', 'taksi'] },
+        { emoji: '🚒', question: 'ini kendaraan apa?', answer: 'pemadam', options: ['pemadam', 'ambulans', 'polisi', 'truk'] },
+        { emoji: '⚡', question: 'ini gambar apa?', answer: 'petir', options: ['petir', 'hujan', 'awan', 'angin'] },
+        { emoji: '💨', question: 'ini gambar apa?', answer: 'angin', options: ['angin', 'hujan', 'awan', 'petir'] },
+        { emoji: '🍃', question: 'ini gambar apa?', answer: 'daun', options: ['daun', 'bunga', 'pohon', 'rumput'] }
+      ],
+      5: [
+        { emoji: '🦋', question: 'ini hewan apa?', answer: 'kupu-kupu', options: ['kupu-kupu', 'lebah', 'lalat', 'nyamuk'] },
+        { emoji: '🐝', question: 'ini hewan apa?', answer: 'lebah', options: ['lebah', 'kupu-kupu', 'semut', 'lalat'] },
+        { emoji: '🐢', question: 'ini hewan apa?', answer: 'kura-kura', options: ['kura-kura', 'kodok', 'ular', 'buaya'] },
+        { emoji: '🐸', question: 'ini hewan apa?', answer: 'kodok', options: ['kodok', 'kura-kura', 'ikan', 'ular'] },
+        { emoji: '🦖', question: 'ini hewan apa?', answer: 'dinosaurus', options: ['dinosaurus', 'naga', 'buaya', 'kadal'] },
+        { emoji: '🚀', question: 'ini kendaraan apa?', answer: 'roket', options: ['roket', 'pesawat', 'helikopter', 'balon'] },
+        { emoji: '🚁', question: 'ini kendaraan apa?', answer: 'helikopter', options: ['helikopter', 'pesawat', 'roket', 'drone'] },
+        { emoji: '🌋', question: 'ini gambar apa?', answer: 'gunung berapi', options: ['gunung berapi', 'gunung', 'laut', 'hutan'] },
+        { emoji: '🏝️', question: 'ini gambar apa?', answer: 'pulau', options: ['pulau', 'pantai', 'laut', 'gunung'] },
+        { emoji: '🎨', question: 'ini benda apa?', answer: 'cat', options: ['cat', 'pensil', 'buku', 'penghapus'] }
+      ]
+    };
 
-    /* ========== GAME STATE ========== */
+    /* ============================================================
+       GAME STATE
+       ============================================================ */
     let currentCategory = null;
+    let currentLevel = 1;
     let questions = [];
     let currentIndex = 0;
-    let answers = []; // store selected answer index or value
-    let scored = [];  // track if already scored for this question
+    let answers = [];
+    let scored = [];
 
-    /* ========== NAVIGATION ========== */
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
@@ -854,15 +1280,24 @@
       document.querySelector('.start-btn').style.display = 'inline-flex';
     }
 
-    function showCategoriesFromResult() {
+    function selectCategory(cat) {
       playClick();
-      stopConfetti();
-      showScreen('homeScreen');
-      document.getElementById('categoryGrid').style.display = 'flex';
-      document.querySelector('.start-btn').style.display = 'none';
+      currentCategory = cat;
+      const titles = {
+        reading: 'belajar membaca',
+        counting: 'belajar berhitung',
+        picture: 'tebak gambar'
+      };
+      document.getElementById('levelTitle').textContent = titles[cat] + ' - pilih level';
+      showScreen('levelScreen');
     }
 
-    /* ========== QUESTION ENGINE ========== */
+    function goToLevels() {
+      playClick();
+      stopConfetti();
+      showScreen('levelScreen');
+    }
+
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -872,62 +1307,61 @@
       return a;
     }
 
-    function startGame(category) {
+    /* ============================================================
+       START LEVEL
+       ============================================================ */
+    function startLevel(level) {
       playClick();
-      currentCategory = category;
+      currentLevel = level;
       currentIndex = 0;
       answers = [null, null, null, null, null];
       scored = [false, false, false, false, false];
 
       let bank;
-      if (category === 'reading') bank = readingBank;
-      else if (category === 'counting') bank = countingBank;
-      else bank = pictureBank;
+      if (currentCategory === 'reading') bank = readingLevels[level] || readingLevels[1];
+      else if (currentCategory === 'counting') bank = countingLevels[level] || countingLevels[1];
+      else bank = pictureLevels[level] || pictureLevels[1];
 
       questions = shuffle(bank).slice(0, 5);
-      // shuffle options for each question
       questions = questions.map(q => {
         const opts = shuffle([...q.options]);
         return { ...q, options: opts };
       });
 
+      document.getElementById('levelBadge').textContent = 'level ' + level;
       showScreen('gameScreen');
       renderQuestion();
     }
 
+    /* ============================================================
+       RENDER QUESTION
+       ============================================================ */
     function renderQuestion() {
       const q = questions[currentIndex];
       const area = document.getElementById('questionArea');
       const opts = document.getElementById('optionsGrid');
-      document.getElementById('questionNum').textContent = `${currentIndex + 1} / 5`;
+      document.getElementById('questionNum').textContent = (currentIndex + 1) + ' / 5';
 
-      // progress stars
       const stars = document.querySelectorAll('#progressStars .star');
-      stars.forEach((s, i) => {
-        s.classList.toggle('filled', i <= currentIndex);
-      });
+      stars.forEach((s, i) => s.classList.toggle('filled', i <= currentIndex));
 
-      // nav buttons
       document.getElementById('prevBtn').disabled = currentIndex === 0;
       const isLast = currentIndex === 4;
       document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-flex';
       document.getElementById('finishBtn').style.display = isLast ? 'inline-flex' : 'none';
 
-      // build question content
-      let html = '';
       const alreadyAnswered = answers[currentIndex] !== null;
+      let html = '';
 
       if (currentCategory === 'reading') {
-        html += `<p class="question-text">Bacalah suku kata ini!</p>`;
-        html += `<div class="syllable-display">`;
-        q.syllables.forEach(syl => {
-          html += `<div class="syllable">${syl}</div>`;
-        });
-        html += `</div>`;
-        html += `<div class="illustration">${q.emoji}</div>`;
-        html += `<button class="btn listen-btn" onclick="speakWord('${q.word}')">🔊 DENGARKAN</button>`;
+        html += '<p class="question-text">bacalah suku kata ini!</p>';
+        html += '<div class="syllable-display">';
+        q.syllables.forEach(syl => { html += '<div class="syllable">' + syl + '</div>'; });
+        html += '</div>';
+        html += '<div class="illustration">' + q.emoji + '</div>';
+        html += '<button class="btn listen-btn" onclick="speakWord(\'' + q.word + '\')">🔊 dengarkan</button>';
         opts.className = 'options-grid four';
-        opts.innerHTML = q.options.map((opt) => {
+        opts.innerHTML = q.options.map(opt => {
           const isSelected = answers[currentIndex] === opt;
           const isCorrect = alreadyAnswered && opt === q.word;
           const isWrong = isSelected && !isCorrect;
@@ -937,24 +1371,24 @@
           else if (isSelected) cls += ' selected';
           if (alreadyAnswered) cls += ' disabled';
           const mark = isCorrect ? '<span class="check-mark">✅</span>' : (isWrong ? '<span class="cross-mark">❌</span>' : '');
-          return `<button class="${cls}" onclick="selectAnswer('${opt}', this)">${mark}${opt.toUpperCase()}</button>`;
+          return '<button class="' + cls + '" onclick="selectAnswer(\'' + opt + '\', this)">' + mark + opt + '</button>';
         }).join('');
       } else if (currentCategory === 'counting') {
         if (q.type === 'count') {
-          html += `<p class="question-text">${q.question}</p>`;
-          html += `<div class="count-items">`;
+          html += '<p class="question-text">' + q.question + '</p>';
+          html += '<div class="count-items">';
           for (let i = 0; i < q.count; i++) {
-            html += `<span class="count-item" style="animation-delay:${i * 0.08}s">${q.emoji}</span>`;
+            html += '<span class="count-item" style="animation-delay:' + (i * 0.08) + 's">' + q.emoji + '</span>';
           }
-          html += `</div>`;
+          html += '</div>';
         } else {
-          html += `<p class="question-text" style="font-size:1.8rem;">${q.question}</p>`;
-          html += `<div class="illustration" style="font-size:3.5rem;">🔢</div>`;
+          html += '<p class="question-text" style="font-size:1.7rem;">' + q.question + '</p>';
+          html += '<div class="illustration" style="font-size:3.2rem;">🔢</div>';
         }
-        html += `<button class="btn listen-btn" onclick="speakNumber(${q.type === 'count' ? q.count : q.answer})">🔊 DENGARKAN ANGKA</button>`;
+        html += '<button class="btn listen-btn" onclick="speakNumber(' + (q.type === 'count' ? q.count : q.answer) + ')">🔊 dengarkan angka</button>';
         opts.className = 'options-grid four';
         const correctVal = q.type === 'count' ? q.count : q.answer;
-        opts.innerHTML = q.options.map((opt) => {
+        opts.innerHTML = q.options.map(opt => {
           const isSelected = answers[currentIndex] === opt;
           const isCorrect = alreadyAnswered && opt === correctVal;
           const isWrong = isSelected && !isCorrect;
@@ -964,14 +1398,14 @@
           else if (isSelected) cls += ' selected';
           if (alreadyAnswered) cls += ' disabled';
           const mark = isCorrect ? '<span class="check-mark">✅</span>' : (isWrong ? '<span class="cross-mark">❌</span>' : '');
-          return `<button class="${cls}" onclick="selectAnswer(${opt}, this)">${mark}${opt}</button>`;
+          return '<button class="' + cls + '" onclick="selectAnswer(' + opt + ', this)">' + mark + opt + '</button>';
         }).join('');
-      } else { // picture
-        html += `<p class="question-text">${q.question}</p>`;
-        html += `<div class="illustration">${q.emoji}</div>`;
-        html += `<button class="btn listen-btn" onclick="speakWord('${q.answer}')">🔊 DENGARKAN</button>`;
+      } else {
+        html += '<p class="question-text">' + q.question + '</p>';
+        html += '<div class="illustration">' + q.emoji + '</div>';
+        html += '<button class="btn listen-btn" onclick="speakWord(\'' + q.answer + '\')">🔊 dengarkan</button>';
         opts.className = 'options-grid four';
-        opts.innerHTML = q.options.map((opt) => {
+        opts.innerHTML = q.options.map(opt => {
           const isSelected = answers[currentIndex] === opt;
           const isCorrect = alreadyAnswered && opt === q.answer;
           const isWrong = isSelected && !isCorrect;
@@ -981,44 +1415,51 @@
           else if (isSelected) cls += ' selected';
           if (alreadyAnswered) cls += ' disabled';
           const mark = isCorrect ? '<span class="check-mark">✅</span>' : (isWrong ? '<span class="cross-mark">❌</span>' : '');
-          return `<button class="${cls}" onclick="selectAnswer('${opt}', this)">${mark}<span class="option-emoji">${getEmojiForWord(opt)}</span>${opt}</button>`;
+          return '<button class="' + cls + '" onclick="selectAnswer(\'' + opt + '\', this)">' + mark + '<span class="option-emoji">' + getEmojiForWord(opt) + '</span>' + opt + '</button>';
         }).join('');
       }
-
       area.innerHTML = html;
     }
 
+    /* ============================================================
+       EMOJI MAPPER
+       ============================================================ */
     function getEmojiForWord(word) {
       const map = {
-        'KUCING': '🐱', 'KELINCI': '🐰', 'AYAM': '🐔', 'ANJING': '🐶', 'SAPI': '🐄',
-        'BEBEK': '🦆', 'BURUNG': '🐦', 'APEL': '🍎', 'PISANG': '🍌', 'JERUK': '🍊',
-        'ANGGUR': '🍇', 'MANGGA': '🥭', 'MOBIL': '🚗', 'SEPEDA': '🚲', 'PESAWAT': '✈️',
-        'KERETA': '🚂', 'MOTOR': '🛵', 'RUMAH': '🏠', 'SEKOLAH': '🏫', 'TOKO': '🏪',
-        'KANTOR': '🏢', 'BINTANG': '⭐', 'BULAN': '🌙', 'MATAHARI': '☀️', 'AWAN': '☁️',
-        'BUNGA': '🌸', 'POHON': '🌳', 'DAUN': '🍃', 'RUMPUT': '🌿'
+        'kucing': '🐱', 'kelinci': '🐰', 'ayam': '🐔', 'anjing': '🐶', 'sapi': '🐄',
+        'bebek': '🦆', 'burung': '🐦', 'apel': '🍎', 'pisang': '🍌', 'jeruk': '🍊',
+        'anggur': '🍇', 'mangga': '🥭', 'mobil': '🚗', 'sepeda': '🚲', 'pesawat': '✈️',
+        'kereta': '🚂', 'motor': '🛵', 'rumah': '🏠', 'sekolah': '🏫', 'toko': '🏪',
+        'kantor': '🏢', 'bintang': '⭐', 'bulan': '🌙', 'matahari': '☀️', 'awan': '☁️',
+        'bunga': '🌸', 'pohon': '🌳', 'daun': '🍃', 'rumput': '🌿', 'kuda': '🐴',
+        'gajah': '🐘', 'harimau': '🐯', 'singa': '🦁', 'monyet': '🐵', 'kera': '🦧',
+        'pelangi': '🌈', 'hujan': '🌧️', 'angin': '💨', 'petir': '⚡', 'kapal': '🚢',
+        'ambulans': '🚑', 'pemadam': '🚒', 'jerapah': '🦒', 'zebra': '🦓', 'penguin': '🐧',
+        'lumba-lumba': '🐬', 'kupu-kupu': '🦋', 'lebah': '🐝', 'kura-kura': '🐢', 'kodok': '🐸',
+        'dinosaurus': '🦖', 'roket': '🚀', 'helikopter': '🚁', 'gunung berapi': '🌋',
+        'pulau': '🏝️', 'cat': '🎨', 'kambing': '🐐', 'kerbau': '🐃', 'keledai': '🫏',
+        'angsa': '🦢', 'udang': '🦐', 'kepiting': '🦀', 'hiu': '🦈', 'badak': '🦏',
+        'macan': '🐅', 'serigala': '🐺', 'bus': '🚌', 'perahu': '⛵', 'polisi': '🚓',
+        'truk': '🚚', 'lalat': '🪰', 'nyamuk': '🦟', 'semut': '🐜', 'ular': '🐍',
+        'buaya': '🐊', 'naga': '🐉', 'kadal': '🦎', 'balon': '🎈', 'drone': '🛸',
+        'pantai': '🏖️', 'pensil': '✏️', 'buku': '📚', 'penghapus': '🧽'
       };
       return map[word] || '❓';
     }
 
-    function speakWord(word) {
-      playClick();
-      speak(word);
-    }
-
+    function speakWord(word) { playClick(); speak(word); }
     function speakNumber(n) {
       playClick();
       const numbers = ['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh'];
-      speak(numbers[n] || n.toString());
+      speak(numbers[n] || String(n));
     }
 
     function showFeedback(isCorrect) {
       const fb = document.getElementById('feedback');
       fb.className = 'feedback ' + (isCorrect ? 'good' : 'bad');
-      if (isCorrect) {
-        fb.innerHTML = '<span class="fb-icon">🎉</span>HEBAT SEKALI!';
-      } else {
-        fb.innerHTML = '<span class="fb-icon">😅</span>YUK, COBA LAGI!';
-      }
+      fb.innerHTML = isCorrect
+        ? '<span class="fb-icon">🎉</span>hebat sekali!'
+        : '<span class="fb-icon">😅</span>yuk, coba lagi!';
       fb.classList.add('show');
       setTimeout(() => fb.classList.remove('show'), 1400);
     }
@@ -1041,17 +1482,17 @@
       }
     }
 
+    /* ============================================================
+       SELECT ANSWER
+       ============================================================ */
     function selectAnswer(value, btn) {
-      if (answers[currentIndex] !== null) return; // sudah dijawab, jangan ubah lagi
-
+      if (answers[currentIndex] !== null) return;
       playClick();
       answers[currentIndex] = value;
-
       const q = questions[currentIndex];
       const correct = getCorrectAnswer(q);
       const isCorrect = value === correct;
 
-      // visual immediate
       document.querySelectorAll('#optionsGrid .option-btn').forEach(b => {
         b.classList.add('disabled');
         b.classList.remove('selected', 'correct', 'wrong');
@@ -1063,49 +1504,32 @@
         playSuccess();
         spawnFireworks(btn);
         showFeedback(true);
-        // highlight correct if needed (already is)
       } else {
         btn.classList.add('wrong');
         btn.insertAdjacentHTML('afterbegin', '<span class="cross-mark">❌</span>');
-        playError(); // tetot
+        playError();
         showFeedback(false);
-
-        // also show the correct one in green
         document.querySelectorAll('#optionsGrid .option-btn').forEach(b => {
-          let raw = b.textContent.replace(/[✅❌]/g, '').trim();
+          let raw = b.textContent.replace(/[✅❌]/g, '').trim().toLowerCase();
           let isThisCorrect = false;
-          if (typeof correct === 'number') {
-            isThisCorrect = parseInt(raw) === correct;
-          } else {
-            isThisCorrect = raw.toLowerCase() === String(correct).toLowerCase();
-          }
+          if (typeof correct === 'number') isThisCorrect = parseInt(raw) === correct;
+          else isThisCorrect = raw === String(correct).toLowerCase();
           if (isThisCorrect) {
             b.classList.add('correct');
-            if (!b.querySelector('.check-mark')) {
-              b.insertAdjacentHTML('afterbegin', '<span class="check-mark">✅</span>');
-            }
+            if (!b.querySelector('.check-mark')) b.insertAdjacentHTML('afterbegin', '<span class="check-mark">✅</span>');
           }
         });
       }
     }
 
     function prevQuestion() {
-      if (currentIndex > 0) {
-        playClick();
-        currentIndex--;
-        renderQuestion();
-      }
+      if (currentIndex > 0) { playClick(); currentIndex--; renderQuestion(); }
     }
 
     function nextQuestion() {
-      if (currentIndex < 4) {
-        playClick();
-        currentIndex++;
-        renderQuestion();
-      }
+      if (currentIndex < 4) { playClick(); currentIndex++; renderQuestion(); }
     }
 
-    /* ========== SCORE SYSTEM & RANKING ========== */
     function getCorrectAnswer(q) {
       if (currentCategory === 'reading') return q.word;
       if (currentCategory === 'counting') return q.type === 'count' ? q.count : q.answer;
@@ -1119,42 +1543,36 @@
         if (answers[i] === getCorrectAnswer(q)) correctCount++;
       });
 
-      // ranking
       const ranks = [
-        { min: 5, title: 'JUARA 1', trophy: '🏆', msg: 'Hebat sekali! Kamu juara!' },
-        { min: 4, title: 'JUARA 2', trophy: '🥈', msg: 'Luar biasa! Hampir sempurna!' },
-        { min: 3, title: 'JUARA 3', trophy: '🥉', msg: 'Bagus! Terus semangat ya!' },
-        { min: 2, title: 'JUARA 4', trophy: '⭐', msg: 'Bagus! Ayo coba lagi!' },
-        { min: 1, title: 'JUARA 5', trophy: '🌟', msg: 'Bagus mencoba! Kamu hebat!' },
-        { min: 0, title: 'TETAP SEMANGAT', trophy: '💪', msg: 'Jangan menyerah! Coba lagi ya!' }
+        { min: 5, title: 'juara 1', trophy: '🏆', msg: 'hebat sekali! kamu juara!' },
+        { min: 4, title: 'juara 2', trophy: '🥈', msg: 'luar biasa! hampir sempurna!' },
+        { min: 3, title: 'juara 3', trophy: '🥉', msg: 'bagus! terus semangat ya!' },
+        { min: 2, title: 'juara 4', trophy: '⭐', msg: 'bagus! ayo coba lagi!' },
+        { min: 1, title: 'juara 5', trophy: '🌟', msg: 'bagus mencoba! kamu hebat!' },
+        { min: 0, title: 'tetap semangat', trophy: '💪', msg: 'jangan menyerah! coba lagi ya!' }
       ];
       const rank = ranks.find(r => correctCount >= r.min);
 
       document.getElementById('resultTrophy').textContent = rank.trophy;
       document.getElementById('resultRank').textContent = rank.title;
-      document.getElementById('resultScore').innerHTML = `
-        ${rank.msg}<br><br>
-        Kamu berhasil menjawab <strong>${correctCount}</strong> dari 5 soal dengan benar.<br>
-        Jawaban salah: <strong>${5 - correctCount}</strong>
-      `;
+      document.getElementById('resultScore').innerHTML =
+        rank.msg + '<br><br>kamu berhasil menjawab <strong>' + correctCount + '</strong> dari 5 soal dengan benar.<br>jawaban salah: <strong>' + (5 - correctCount) + '</strong>';
 
       showScreen('resultScreen');
       playCelebrate();
       startConfetti();
-      if (correctCount >= 3) {
-        setTimeout(() => speak('Selamat! Kamu hebat sekali!'), 600);
-      } else {
-        setTimeout(() => speak('Tetap semangat! Coba lagi ya!'), 600);
-      }
+      setTimeout(() => speak(correctCount >= 3 ? 'selamat! kamu hebat sekali!' : 'tetap semangat! coba lagi ya!'), 600);
     }
 
     function playAgain() {
       playClick();
       stopConfetti();
-      startGame(currentCategory);
+      startLevel(currentLevel);
     }
 
-    /* ========== ANIMATION EFFECTS ========== */
+    /* ============================================================
+       CONFETTI
+       ============================================================ */
     let confettiParticles = [];
     let confettiAnim = null;
 
@@ -1163,10 +1581,9 @@
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-
       confettiParticles = [];
       const colors = ['#FF6B6B', '#FFE66D', '#A8E6CF', '#7EC8E3', '#D4A5FF', '#FFB347', '#FF8FAB'];
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 90; i++) {
         confettiParticles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
@@ -1177,7 +1594,6 @@
           tiltSpeed: Math.random() * 0.1 + 0.05
         });
       }
-
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         confettiParticles.forEach(p => {
@@ -1187,44 +1603,36 @@
           ctx.fill();
           p.y += p.speed;
           p.tilt += p.tiltSpeed;
-          if (p.y > canvas.height) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
-          }
+          if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
         });
         confettiAnim = requestAnimationFrame(draw);
       }
       draw();
-
-      // falling stars
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 14; i++) {
         setTimeout(() => {
           const star = document.createElement('div');
           star.className = 'falling-star';
           star.textContent = '⭐';
-          star.style.left = Math.random() * 90 + 5 + '%';
+          star.style.left = (Math.random() * 90 + 5) + '%';
           star.style.animationDuration = (Math.random() * 2 + 2) + 's';
           document.body.appendChild(star);
           setTimeout(() => star.remove(), 4000);
-        }, i * 200);
+        }, i * 180);
       }
     }
 
     function stopConfetti() {
       if (confettiAnim) cancelAnimationFrame(confettiAnim);
       confettiAnim = null;
-      const ctx = document.getElementById('confettiCanvas').getContext('2d');
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const canvas = document.getElementById('confettiCanvas');
+      if (canvas) canvas.getContext('2d').clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
 
-    // resize confetti
     window.addEventListener('resize', () => {
       const canvas = document.getElementById('confettiCanvas');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     });
 
-    // prevent zoom on double tap
     document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
   </script>
 </body>
